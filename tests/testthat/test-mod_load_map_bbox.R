@@ -28,7 +28,6 @@ test_that("USGS group labels and attribution constants are stable", {
     c(
       "USGS Topo",
       "USGS Imagery Only",
-      "USGS Imagery Topo",
       "USGS Shaded Relief",
       "Hydrography"
     )
@@ -106,18 +105,17 @@ test_that("add_USGS_base wires expected WMS layers, hideGroup calls, and layer c
 
   expect_identical(out, sentinel_map)
 
-  expect_length(calls$wmstiles, 5L)
+  expect_length(calls$wmstiles, 4L)
   expect_identical(
-    vapply(calls$wmstiles[1:4], `[[`, character(1), "group"),
-    grp[1:4]
+    vapply(calls$wmstiles[1:3], `[[`, character(1), "group"),
+    grp[1:3]
   )
-  expect_identical(calls$wmstiles[[5]]$group, grp[5])
+  expect_identical(calls$wmstiles[[4]]$group, grp[4])
 
   expect_identical(calls$wmstiles[[1]]$url, GetURL("USGSTopo"))
   expect_identical(calls$wmstiles[[2]]$url, GetURL("USGSImageryOnly"))
-  expect_identical(calls$wmstiles[[3]]$url, GetURL("USGSImageryTopo"))
-  expect_identical(calls$wmstiles[[4]]$url, GetURL("USGSShadedReliefOnly"))
-  expect_identical(calls$wmstiles[[5]]$url, GetURL("USGSHydroCached"))
+  expect_identical(calls$wmstiles[[3]]$url, GetURL("USGSShadedReliefOnly"))
+  expect_identical(calls$wmstiles[[4]]$url, GetURL("USGSHydroCached"))
 
   expect_true(all(vapply(
     calls$wmstiles,
@@ -125,17 +123,17 @@ test_that("add_USGS_base wires expected WMS layers, hideGroup calls, and layer c
     logical(1)
   )))
   expect_identical(calls$wmstiles[[1]]$attribution, att)
-  expect_identical(calls$wmstiles[[4]]$attribution, att)
-  expect_null(calls$wmstiles[[5]]$attribution)
+  expect_identical(calls$wmstiles[[3]]$attribution, att)
+  expect_null(calls$wmstiles[[4]]$attribution)
 
-  expect_identical(calls$hide, c(grp[2], grp[3], grp[4], grp[5]))
+  expect_identical(calls$hide, c(grp[2], grp[3], grp[4]))
 
   expect_identical(calls$wmstile_opt$format, "image/png")
   expect_identical(calls$wmstile_opt$transparent, TRUE)
   expect_identical(calls$layers_opt$collapsed, FALSE)
 
-  expect_identical(calls$layers_control$baseGroups, grp[1:4])
-  expect_identical(calls$layers_control$overlayGroups, grp[5])
+  expect_identical(calls$layers_control$baseGroups, grp[1:3])
+  expect_identical(calls$layers_control$overlayGroups, grp[4])
   expect_identical(calls$layers_control$position, "topleft")
 })
 

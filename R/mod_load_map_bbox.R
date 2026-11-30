@@ -9,7 +9,6 @@
 grp <- c(
   "USGS Topo",
   "USGS Imagery Only",
-  "USGS Imagery Topo",
   "USGS Shaded Relief",
   "Hydrography"
 )
@@ -43,15 +42,8 @@ add_USGS_base <- function(x) {
   )
   x <- leaflet::addWMSTiles(
     x,
-    GetURL("USGSImageryTopo"),
-    group = grp[3],
-    attribution = att,
-    layers = "0"
-  )
-  x <- leaflet::addWMSTiles(
-    x,
     GetURL("USGSShadedReliefOnly"),
-    group = grp[4],
+    group = grp[3],
     attribution = att,
     layers = "0"
   )
@@ -59,25 +51,24 @@ add_USGS_base <- function(x) {
   # Show only one base by default (e.g., USGS Topo)
   x <- leaflet::hideGroup(x, grp[2])
   x <- leaflet::hideGroup(x, grp[3])
-  x <- leaflet::hideGroup(x, grp[4])
 
   # Add the tiled overlay for the National Hydrography Dataset to the map widget:
   opt <- leaflet::WMSTileOptions(format = "image/png", transparent = TRUE)
   x <- leaflet::addWMSTiles(
     x,
     GetURL("USGSHydroCached"),
-    group = grp[5],
+    group = grp[4],
     options = opt,
     layers = "0"
   )
-  x <- leaflet::hideGroup(x, grp[5])
+  x <- leaflet::hideGroup(x, grp[4])
 
   # Add layer control
   opt2 <- leaflet::layersControlOptions(collapsed = FALSE)
   x <- leaflet::addLayersControl(
     x,
-    baseGroups = grp[1:4],
-    overlayGroups = grp[5],
+    baseGroups = grp[1:3],
+    overlayGroups = grp[4],
     options = opt2,
     position = "topleft"
   )
