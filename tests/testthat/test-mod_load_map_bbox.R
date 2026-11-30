@@ -25,12 +25,7 @@ test_that("GetURL builds USGS WMS URL with default and custom host", {
 test_that("USGS group labels and attribution constants are stable", {
   expect_identical(
     grp,
-    c(
-      "USGS Topo",
-      "USGS Imagery Only",
-      "USGS Shaded Relief",
-      "Hydrography"
-    )
+    c("USGS Topo", "USGS Imagery Only", "USGS Shaded Relief", "Hydrography")
   )
 
   expect_match(att, "U\\.S\\. Geological Survey")

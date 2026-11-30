@@ -6,12 +6,7 @@
 #'
 #' @noRd
 # Stored USGS map element names
-grp <- c(
-  "USGS Topo",
-  "USGS Imagery Only",
-  "USGS Shaded Relief",
-  "Hydrography"
-)
+grp <- c("USGS Topo", "USGS Imagery Only", "USGS Shaded Relief", "Hydrography")
 
 att <- base::paste0(
   "<a href='https://www.usgs.gov/'>",
