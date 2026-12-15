@@ -1678,14 +1678,9 @@ mod_query_data_server <- function(id, tadat) {
       ) {
         "null"
       } else {
-        sample_media_ui <- unique(sample_media_ui)
-
-        if (any(grepl("Water", sample_media_ui, ignore.case = TRUE))) {
-          unique(c(sample_media_ui, "water"))
-        } else {
-          sample_media_ui
-        }
+        unique(sample_media_ui)
       }
+      
       tadat$project <- if (is.null(input$project)) "null" else input$project
       tadat$organization <- if (is.null(input$org)) "null" else input$org
       tadat$endDate <- if (length(input$endDate) == 0) {
