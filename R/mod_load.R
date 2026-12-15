@@ -1680,7 +1680,7 @@ mod_query_data_server <- function(id, tadat) {
       } else {
         unique(sample_media_ui)
       }
-      
+
       tadat$project <- if (is.null(input$project)) "null" else input$project
       tadat$organization <- if (is.null(input$org)) "null" else input$org
       tadat$endDate <- if (length(input$endDate) == 0) {
