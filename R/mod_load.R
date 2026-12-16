@@ -1473,9 +1473,15 @@ mod_query_data_server <- function(id, tadat) {
       # This is a named list of functions that each return a dataset, so we
       # call the function corresponding to the user's selection to get the dataset.
       raw <- example_data_map[[input$example_data]]()
-
-      # Clean -> order -> restrict -> initialize
-      raw <- EPATADA::TADA_AutoClean(raw)
+      
+      if ("TADA.ResultMeasureValue" %in% names(raw)) {
+        message("Example data already appears to be TADA-formatted; skipping TADA_AutoClean().")
+      } else {
+        # run autoclean if needed
+        raw <- EPATADA::TADA_AutoClean(raw)
+      }
+      
+      # prep data for app by idnentifying censored data and ordering columns
       raw <- EPATADA::TADA_IDCensoredData(raw)
       raw <- EPATADA::TADA_OrderCols(raw)
       raw <- restrict_to_keep_cols(raw, keep_cols = all.cols, verbose = TRUE)
