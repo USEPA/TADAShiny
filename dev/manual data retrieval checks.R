@@ -2,7 +2,7 @@
 
 # WQX only from WQP via DR (legacy/production)
 test <- dataRetrieval::readWQPdata(
-  sampleMedia = c("Water", "water"),
+  sampleMedia = "Water",
   startDateLo = "01-01-1991",
   startDateHi = "12-31-2005",
   service = "Result",
@@ -14,7 +14,7 @@ test <- dataRetrieval::readWQPdata(
 
 # WQX only from WQP via TADA (legacy/production)
 test2 <- EPATADA::TADA_DataRetrieval(
-  sampleMedia = c("Water", "water"),
+  sampleMedia = "Water",
   startDate = "1991-01-01",
   endDate = "2005-12-31",
   bBox = c(-110.495, 45.192, -109.693, 45.911),
@@ -24,7 +24,7 @@ test2 <- EPATADA::TADA_DataRetrieval(
 
 # USGS only from DR (WQX 3.0/beta)
 test3 = dataRetrieval::read_waterdata_samples(
-  activityMediaName = c("Water"),
+  activityMediaName = "Water",
   activityStartDateLower = "01-01-1991",
   activityStartDateUpper = "12-31-2005",
   boundingBox = c(-110.495, 45.192, -109.693, 45.911),
@@ -34,7 +34,7 @@ test3 = dataRetrieval::read_waterdata_samples(
 
 # both USGS and WQX from DR (WQX 3.0/beta)
 test4 <- dataRetrieval::readWQPdata(
-  sampleMedia = c("Water", "water"),
+  sampleMedia = "Water",
   startDateLo = "01-01-1991",
   startDateHi = "12-31-2005",
   service = "ResultWQX3",
@@ -60,7 +60,7 @@ test <- dataRetrieval::readWQPdata(
 
 # # WQX only from WQP via TADA
 # test2 <- EPATADA::TADA_DataRetrieval(
-#   sampleMedia = c("Water", "water"),
+#   sampleMedia = "Water",
 #   startDate = "1991-01-01",
 #   endDate = "2005-12-31",
 #   bBox = c(-110.495, 45.192, -109.693, 45.911),
@@ -73,7 +73,7 @@ test3 = dataRetrieval::read_waterdata_samples(
   siteTypeName = c("Stream", "Lake"),
   countryFips = "US",
   characteristicGroup = "Organics, Pesticide",
-  activityMediaName = c("Water"),
+  activityMediaName = "Water",
   activityStartDateLower = "01-01-2020",
   dataType = "results",
   dataProfile = "fullphyschem"
@@ -81,7 +81,7 @@ test3 = dataRetrieval::read_waterdata_samples(
 
 # # both USGS and WQX from DR
 # test4 <- dataRetrieval::readWQPdata(
-#   sampleMedia = c("Water", "water"),
+#   sampleMedia = "Water",
 #   startDateLo = "01-01-1991",
 #   startDateHi = "12-31-2005",
 #   service = "ResultWQX3",

@@ -1474,8 +1474,16 @@ mod_query_data_server <- function(id, tadat) {
       # call the function corresponding to the user's selection to get the dataset.
       raw <- example_data_map[[input$example_data]]()
 
-      # Clean -> order -> restrict -> initialize
-      raw <- EPATADA::TADA_AutoClean(raw)
+      if ("TADA.ResultMeasureValue" %in% names(raw)) {
+        message(
+          "Example data already appears to be TADA-formatted; skipping TADA_AutoClean()."
+        )
+      } else {
+        # run autoclean if needed
+        raw <- EPATADA::TADA_AutoClean(raw)
+      }
+
+      # prep data for app by idnentifying censored data and ordering columns
       raw <- EPATADA::TADA_IDCensoredData(raw)
       raw <- EPATADA::TADA_OrderCols(raw)
       raw <- restrict_to_keep_cols(raw, keep_cols = all.cols, verbose = TRUE)
@@ -1678,14 +1686,9 @@ mod_query_data_server <- function(id, tadat) {
       ) {
         "null"
       } else {
-        sample_media_ui <- unique(sample_media_ui)
-
-        if (any(grepl("Water", sample_media_ui, ignore.case = TRUE))) {
-          unique(c(sample_media_ui, "water"))
-        } else {
-          sample_media_ui
-        }
+        unique(sample_media_ui)
       }
+
       tadat$project <- if (is.null(input$project)) "null" else input$project
       tadat$organization <- if (is.null(input$org)) "null" else input$org
       tadat$endDate <- if (length(input$endDate) == 0) {
