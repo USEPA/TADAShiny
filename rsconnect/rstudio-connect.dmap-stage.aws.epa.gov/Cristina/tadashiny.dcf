@@ -5,6 +5,9 @@ account: Cristina
 server: rstudio-connect.dmap-stage.aws.epa.gov
 hostUrl: https://rstudio-connect.dmap-stage.aws.epa.gov/__api__
 appId: 1724
-bundleId: 13933
+appGuid: 963edc7d-77af-4e4d-ae7d-75d04ff6430e
+bundleId: 15392
 url: https://rstudio-connect.dmap-stage.aws.epa.gov/content/963edc7d-77af-4e4d-ae7d-75d04ff6430e/
 version: 1
+asMultiple: FALSE
+asStatic: FALSE
