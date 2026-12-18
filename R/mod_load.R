@@ -1561,7 +1561,7 @@ mod_query_data_server <- function(id, tadat) {
         session,
         "characteristic_select",
         choices = c(filtered_list(), previous_selected),
-        server = TRUE,
+        server = FALSE,
         selected = previous_selected
       )
     })
